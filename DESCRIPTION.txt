@@ -1,0 +1,1 @@
+A top-down Capture-the-Flag tribute to Team Fortress Classic — Valve's 1999 Half-Life class mod. Nine classes with real weapons and abilities, bots on both teams, first to three captures wins.

@@ -1,0 +1,24 @@
+// Server Lists
+//
+Titan
+{
+	half-life.east.won.net:6003
+	half-life.west.won.net:6003
+}
+
+Auth
+{
+	half-life.east.won.net:7001 
+	half-life.west.won.net:7001
+}
+
+Master
+{
+	half-life.east.won.net:27010 
+	half-life.west.won.net:27010
+}
+
+ModServer
+{
+	einstein:27011
+}
