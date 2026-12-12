@@ -1,5 +1,7 @@
 # Team Fortress Classic Tribute
 
+![Concept art: Red and blue squads clash over a stolen blue flag between two fortified bases.](docs/concept-art.svg)
+
 **A Capture-the-Flag class shooter tribute to Team Fortress Classic — Valve's landmark 1999 Half-Life mod.**
 
 This is a playable HTML5/JavaScript tribute that recreates TFC's flagship mode: nine asymmetric classes, team-based combat, and 2fort-style flag stealing — all in a top-down 2D presentation, against AI teammates and enemies.
