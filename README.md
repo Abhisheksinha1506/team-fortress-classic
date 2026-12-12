@@ -4,7 +4,7 @@
 
 Top-down capture the flag with nine classes, bots on both teams and first to three captures.
 
-> Unofficial, non-commercial fan project inspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.
+> Inspired by an older game. It is not affiliated with or endorsed by that game's creators or rights holders.
 
 **Play it:** https://nine-class-flag-rush.vercel.app
 

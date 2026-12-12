@@ -1,7 +1,6 @@
 capture-the-flag
 html5
 shooter
-fan-game
 browser-game
 html5-canvas
 javascript

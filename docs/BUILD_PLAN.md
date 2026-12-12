@@ -1,4 +1,4 @@
-# Build Plan — Nine Class Flag Rush Tribute
+# Build Plan — Nine Class Flag Rush
 
 ## Source
 - 1.0.0.9 readme confirms the mod's engine context.
