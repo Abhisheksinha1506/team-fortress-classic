@@ -1,5 +1,4 @@
-// TFC tribute smoke test — Node, no deps
-globalThis.TFC_DATA = require('../js/data.js');
+globalThis.NCFR_DATA = require('../js/data.js');
 const SIM = require('../js/sim.js');
 const D = SIM.D;
 let pass = 0, fail = 0;
@@ -54,7 +53,7 @@ function tp(e, x, y) { e.x = x; e.y = y; e.vx = e.vy = 0; }
   const s = SIM.newGame('spy');
   const p = s.player;
   for (const e of s.ents) if (e !== p) { e.alive = false; e.respawnT = 999; }
-  const foe = SIM._internals.makeEnt('hwguy', 'red', p.x + 30, p.y, false); foe.dormant = true;
+  const foe = SIM._internals.makeEnt('gunner', 'red', p.x + 30, p.y, false); foe.dormant = true;
   foe.alive = true; s.ents.push(foe); foe.dir = 0; // facing +x, player behind at -x? player at p.x, foe at p.x+30 → foe faces away? set foe.dir=PI so back is toward player
   foe.dir = Math.PI;
   tp(p, 400, 400); tp(foe, 430, 400); foe.dir = Math.PI; // foe faces -x? back toward +x... knife from behind = foe.dir points away from attacker
@@ -120,9 +119,9 @@ function tp(e, x, y) { e.x = x; e.y = y; e.vx = e.vy = 0; }
   ok(foe.hp < hp0 || !foe.alive, 'sentrygun shoots enemies');
 }
 
-// ---------- demoman pipebomb remote detonation ----------
+// ---------- bombardier pipebomb remote detonation ----------
 {
-  const s = SIM.newGame('demoman');
+  const s = SIM.newGame('bombardier');
   const p = s.player;
   for (const e of s.ents) if (e !== p) { e.alive = false; e.respawnT = 999; }
   tp(p, 400, 400);
@@ -132,7 +131,7 @@ function tp(e, x, y) { e.x = x; e.y = y; e.vx = e.vy = 0; }
   step(s, 0.1, {});
   const pb = s.projs.find(pr => pr.remote);
   ok(!!pb, 'pipebomb lobbed');
-  const foe = SIM._internals.makeEnt('hwguy', 'red', pb ? pb.x : 600, pb ? pb.y : 400, false); foe.dormant = true;
+  const foe = SIM._internals.makeEnt('gunner', 'red', pb ? pb.x : 600, pb ? pb.y : 400, false); foe.dormant = true;
   foe.alive = true; s.ents.push(foe);
   const hp0 = foe.hp;
   step(s, 0.05, { specialEdge: true }); // RMB detonate
@@ -158,7 +157,7 @@ function tp(e, x, y) { e.x = x; e.y = y; e.vx = e.vy = 0; }
 
 // ---------- pyro flame ignites ----------
 {
-  const s = SIM.newGame('pyro');
+  const s = SIM.newGame('burner');
   const p = s.player;
   for (const e of s.ents) if (e !== p) { e.alive = false; e.respawnT = 999; }
   const foe = SIM._internals.makeEnt('scout', 'red', p.x + 80, p.y, false); foe.dormant = true;
@@ -170,9 +169,9 @@ function tp(e, x, y) { e.x = x; e.y = y; e.vx = e.vy = 0; }
   ok(foe.burnT > 0 || foe.hp < foe.hpMax, 'flamethrower ignites/damages');
 }
 
-// ---------- hwguy assault cannon spinup ----------
+// ---------- gunner assault cannon spinup ----------
 {
-  const s = SIM.newGame('hwguy');
+  const s = SIM.newGame('gunner');
   const p = s.player;
   for (const e of s.ents) if (e !== p) { e.alive = false; e.respawnT = 999; }
   const foe = SIM._internals.makeEnt('scout', 'red', p.x + 100, p.y, false); foe.dormant = true;
@@ -261,7 +260,7 @@ function tp(e, x, y) { e.x = x; e.y = y; e.vx = e.vy = 0; }
 
 // ---------- bot AI fights ----------
 {
-  const s = SIM.newGame('hwguy');
+  const s = SIM.newGame('gunner');
   // place an enemy right in front of a bot, let sim run — someone should die
   const bot = s.ents.find(e => e.team === 'red');
   const prey = s.ents.find(e => e.team === 'blue' && !e.isPlayer);

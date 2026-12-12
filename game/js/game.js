@@ -1,4 +1,3 @@
-// Team Fortress Classic tribute — game shell (browser only)
 (() => {
   const cv = document.getElementById('game');
   cv.width = Math.min(1024, innerWidth - 16); cv.height = Math.min(640, innerHeight - 16);
@@ -11,8 +10,8 @@
   function toWorld(mx, my) {
     // inverse of camera transform used in render
     const p = s.player;
-    const W = cv.width, H = cv.height, T = TFC_DATA.TILE;
-    const worldW = TFC_DATA.MAP[0].length * T, worldH = TFC_DATA.MAP.length * T;
+    const W = cv.width, H = cv.height, T = NCFR_DATA.TILE;
+    const worldW = NCFR_DATA.MAP[0].length * T, worldH = NCFR_DATA.MAP.length * T;
     let camX = 0, camY = 0;
     if (p && p.alive) { camX = Math.max(0, Math.min(worldW - W, p.x - W / 2)); camY = Math.max(0, Math.min(worldH - H, p.y - H / 2)); }
     return { x: mx + camX, y: my + camY };
@@ -53,18 +52,18 @@
     const cols = 3, cw = 220, ch = 110, gx = 20, gy = 30;
     const startX = (W - (cols * cw + (cols - 1) * gx)) / 2, startY = 120;
     const i = Math.floor((my - startY) / (ch + gy)) * cols + Math.floor((mx - startX) / (cw + gx));
-    if (i >= 0 && i < TFC_DATA.CLASS_ORDER.length) startGame(TFC_DATA.CLASS_ORDER[i]);
+    if (i >= 0 && i < NCFR_DATA.CLASS_ORDER.length) startGame(NCFR_DATA.CLASS_ORDER[i]);
   }
 
   function startGame(cls) {
-    s = TFC_SIM.newGame(cls);
+    s = NCFR_SIM.newGame(cls);
   }
 
   addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     keys[k] = true;
     if (s.scene === 'classselect') {
-      if (k >= '1' && k <= '9') startGame(TFC_DATA.CLASS_ORDER[+k - 1]);
+      if (k >= '1' && k <= '9') startGame(NCFR_DATA.CLASS_ORDER[+k - 1]);
       if (k === 'enter') startGame('soldier');
       return;
     }
@@ -87,11 +86,11 @@
     last = now;
     if (s.scene === 'play') {
       const inp = input();
-      TFC_SIM.update(s, dt, inp);
+      NCFR_SIM.update(s, dt, inp);
       if (s.winner) s.scene = 'over';
     }
     prevFire = mouse.down; prevR = mouse.rdown;
-    TFC_RENDER.draw(s, cv, mouse);
+    NCFR_RENDER.draw(s, cv, mouse);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

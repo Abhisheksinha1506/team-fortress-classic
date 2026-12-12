@@ -1,5 +1,7 @@
-shooter
-multiplayer-tribute
-html5
 capture-the-flag
-half-life
+html5
+shooter
+fan-game
+browser-game
+html5-canvas
+javascript

@@ -1,9 +1,8 @@
-// Team Fortress Classic tribute — data
-// Class stats/weapons/abilities adapted from the official TFC Player's Guide
+// Class stats/weapons/abilities adapted from the official NCFR Player's Guide
 // (manual.zip in the source archive) and lanparty .cfg roster.
-const TFC_DATA = (() => {
+const NCFR_DATA = (() => {
   const TILE = 32;
-  // 2fort-inspired layout: Blue base west, Red base east, bridge mid.
+  // two-base-inspired layout: Blue base west, Red base east, bridge mid.
   // # wall, . floor, B blue base floor, R red base floor, b blue flag room, r red flag room,
   // c blue capture point, C red capture point, ~ water trench (slow), o cover crate
   const MAP = [
@@ -78,8 +77,8 @@ const TFC_DATA = (() => {
       desc: 'All-round fighter. Rockets + nail grenade.',
       skill: 'Reload (RMB)',
     },
-    demoman: {
-      name: 'Demoman', speed: 185, armorMax: 100, hp: 100,
+    bombardier: {
+      name: 'Bombardier', speed: 185, armorMax: 100, hp: 100,
       weapons: ['shotgun1', 'pipebomb', 'crowbar'],
       grenades: ['nade', 'mirv'],
       desc: 'Explosive expert. Pipebombs detonate remotely.',
@@ -92,15 +91,15 @@ const TFC_DATA = (() => {
       desc: 'Heals teammates, infects enemies.',
       skill: 'Medikit heal (aim at ally, fire)',
     },
-    hwguy: {
-      name: 'Heavy Weapons Guy', speed: 120, armorMax: 300, hp: 150,
+    gunner: {
+      name: 'Heavy Gunner', speed: 120, armorMax: 300, hp: 150,
       weapons: ['shotgun1', 'shotgun2', 'assaultcannon', 'crowbar'],
       grenades: ['nade', 'mirv'],
       desc: 'Walking tank. Spin-up assault cannon.',
       skill: 'Assault cannon (auto)',
     },
-    pyro: {
-      name: 'Pyro', speed: 185, armorMax: 150, hp: 100,
+    burner: {
+      name: 'Burner', speed: 185, armorMax: 150, hp: 100,
       weapons: ['shotgun1', 'flamethrower', 'incendiary', 'crowbar'],
       grenades: ['nade', 'napalm'],
       desc: 'Sets enemies on fire. Napalm zones.',
@@ -121,7 +120,7 @@ const TFC_DATA = (() => {
       skill: 'Build sentry (E at cursor)',
     },
   };
-  const CLASS_ORDER = ['scout', 'sniper', 'soldier', 'demoman', 'medic', 'hwguy', 'pyro', 'spy', 'engineer'];
+  const CLASS_ORDER = ['scout', 'sniper', 'soldier', 'bombardier', 'medic', 'gunner', 'burner', 'spy', 'engineer'];
 
   // weapon defs: hitscan unless proj
   const WEAPONS = {
@@ -157,5 +156,5 @@ const TFC_DATA = (() => {
   const BOT_NAMES = ['BotReaper', 'BotHavoc', 'BotNomad', 'BotRazor', 'BotFang', 'BotOnyx'];
   return { TILE, MAP, FLAGS, CAPS, SPAWNS, CLASSES, CLASS_ORDER, WEAPONS, GRENADES, PLAYER, BOT_NAMES };
 })();
-if (typeof window !== 'undefined') window.TFC_DATA = TFC_DATA;
-if (typeof module !== 'undefined') module.exports = TFC_DATA;
+if (typeof window !== 'undefined') window.NCFR_DATA = NCFR_DATA;
+if (typeof module !== 'undefined') module.exports = NCFR_DATA;

@@ -1,12 +1,11 @@
-// Team Fortress Classic tribute — canvas renderer (top-down)
-const TFC_RENDER = (() => {
-  const D = (typeof window !== 'undefined' ? window : globalThis).TFC_DATA;
+const NCFR_RENDER = (() => {
+  const D = (typeof window !== 'undefined' ? window : globalThis).NCFR_DATA;
   const T = D.TILE;
 
   const TEAM_COL = { blue: '#3a7bd5', red: '#d53a3a' };
   const CLS_COL = {
-    scout: '#7ec850', sniper: '#c8c8c8', soldier: '#e8e8e8', demoman: '#8a6a4a',
-    medic: '#f0e050', hwguy: '#b03a3a', pyro: '#e07020', spy: '#5a8a5a', engineer: '#b08a3a',
+    scout: '#7ec850', sniper: '#c8c8c8', soldier: '#e8e8e8', bombardier: '#8a6a4a',
+    medic: '#f0e050', gunner: '#b03a3a', burner: '#e07020', spy: '#5a8a5a', engineer: '#b08a3a',
   };
 
   function draw(s, cv, mouse) {
@@ -184,7 +183,7 @@ const TFC_RENDER = (() => {
       if (p.charging) { ctx.fillStyle = '#ffcc44'; ctx.fillRect(10, H - 24, 120 * (p.chargeT / 2.5), 5); }
       // engineer metal
       if (p.cls === 'engineer') { ctx.fillStyle = '#b08a3a'; ctx.fillText('metal ' + p.metal, 10, H - 12); }
-      if (p.cls === 'demoman') { ctx.fillStyle = '#cde'; ctx.fillText('RMB detonate pipebombs', 200, H - 30); }
+      if (p.cls === 'bombardier') { ctx.fillStyle = '#cde'; ctx.fillText('RMB detonate pipebombs', 200, H - 30); }
     }
     // class skill hint
     ctx.fillStyle = '#778'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
@@ -204,9 +203,9 @@ const TFC_RENDER = (() => {
   function drawSelect(s, ctx, W, H, mouse) {
     ctx.fillStyle = '#10141d'; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#ffd76a'; ctx.font = 'bold 30px Georgia'; ctx.textAlign = 'center';
-    ctx.fillText('TEAM FORTRESS CLASSIC', W / 2, 60);
+    ctx.fillText('NINE CLASS FLAG RUSH', W / 2, 60);
     ctx.fillStyle = '#8899aa'; ctx.font = '13px monospace';
-    ctx.fillText('Choose your class — 2fort-style Capture the Flag vs bots', W / 2, 88);
+    ctx.fillText('Choose your class — two-base Capture the Flag vs bots', W / 2, 88);
     const cols = 3, cw = 220, ch = 110, gx = 20, gy = 30;
     const startX = (W - (cols * cw + (cols - 1) * gx)) / 2, startY = 120;
     D.CLASS_ORDER.forEach((c, i) => {
@@ -242,5 +241,5 @@ const TFC_RENDER = (() => {
 
   return { draw };
 })();
-if (typeof window !== 'undefined') window.TFC_RENDER = TFC_RENDER;
-if (typeof module !== 'undefined') module.exports = TFC_RENDER;
+if (typeof window !== 'undefined') window.NCFR_RENDER = NCFR_RENDER;
+if (typeof module !== 'undefined') module.exports = NCFR_RENDER;

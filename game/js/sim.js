@@ -1,6 +1,5 @@
-// Team Fortress Classic tribute — simulation core (DOM-free, Node-testable)
-const TFC_SIM = (() => {
-  const D = (typeof window !== 'undefined' ? window : globalThis).TFC_DATA;
+const NCFR_SIM = (() => {
+  const D = (typeof window !== 'undefined' ? window : globalThis).NCFR_DATA;
   const T = D.TILE, W = D.MAP[0].length, H = D.MAP.length;
   const WORLD_W = W * T, WORLD_H = H * T;
   let nextId = 1;
@@ -71,9 +70,9 @@ const TFC_SIM = (() => {
     const bs = D.SPAWNS.blue, rs = D.SPAWNS.red;
     const p = makeEnt(playerCls, 'blue', bs[0].x, bs[0].y, true, 'YOU');
     s.ents.push(p); s.player = p;
-    const botCls = ['medic', 'soldier', 'sniper', 'hwguy', 'pyro', 'engineer', 'demoman', 'scout', 'spy'];
+    const botCls = ['medic', 'soldier', 'sniper', 'gunner', 'burner', 'engineer', 'bombardier', 'scout', 'spy'];
     const blueBots = [botCls[0], botCls[1]];
-    const redBots = ['sniper', 'soldier', 'hwguy', 'demoman'];
+    const redBots = ['sniper', 'soldier', 'gunner', 'bombardier'];
     let bi = 2;
     blueBots.forEach((c, i) => s.ents.push(makeEnt(c, 'blue', bs[i + 1].x, bs[i + 1].y, false, 'Blue-' + D.CLASSES[c].name)));
     redBots.forEach((c, i) => s.ents.push(makeEnt(c, 'red', rs[i].x, rs[i].y, false, 'Red-' + D.CLASSES[c].name + '-' + (i + 1))));
@@ -113,7 +112,7 @@ const TFC_SIM = (() => {
       dst.armor -= absorbed; rem -= absorbed;
     }
     dst.hp -= rem;
-    if (dst.burnT <= 0 && opts && opts.ignite && dst.cls !== 'pyro') dst.burnT = 3;
+    if (dst.burnT <= 0 && opts && opts.ignite && dst.cls !== 'burner') dst.burnT = 3;
     if (dst.hp <= 0) kill(s, src, dst);
   }
 
@@ -282,7 +281,7 @@ const TFC_SIM = (() => {
     // wallPen incendiary: ignite enemies near path — handled by proximity ignite below
     if (p.ignite) {
       for (const o of s.ents) {
-        if (o.alive && Math.hypot(o.x - p.x, o.y - p.y) < 90 && o.cls !== 'pyro') o.burnT = Math.max(o.burnT, 3);
+        if (o.alive && Math.hypot(o.x - p.x, o.y - p.y) < 90 && o.cls !== 'burner') o.burnT = Math.max(o.burnT, 3);
       }
     }
     if (p.nailfield) {
@@ -334,7 +333,7 @@ const TFC_SIM = (() => {
     // incendiary wall-penetration ignite
     if (p.wallPen && p.ignite) {
       for (const o of s.ents) {
-        if (o.alive && Math.hypot(o.x - p.x, o.y - p.y) < 26 && o.cls !== 'pyro') o.burnT = Math.max(o.burnT, 2.5);
+        if (o.alive && Math.hypot(o.x - p.x, o.y - p.y) < 26 && o.cls !== 'burner') o.burnT = Math.max(o.burnT, 2.5);
       }
     }
   }
@@ -573,7 +572,7 @@ const TFC_SIM = (() => {
           }
           p.revealed = false;
         }
-        else if (p.cls === 'demoman') {
+        else if (p.cls === 'bombardier') {
           // detonate all owned pipebombs
           for (const pr of s.projs) if (pr.remote && pr.owner === p && !pr.dead) { pr.fuse = -10; }
         }
@@ -752,7 +751,7 @@ const TFC_SIM = (() => {
   function applyStream(s, e, wkey, dt) {
     const w = D.WEAPONS[wkey];
     const cls = D.CLASSES[e.cls];
-    // spinup for HWGuy
+    // spinup for Gunner
     if (w.spinup) {
       e.spinT = (e.spinT || 0) + dt;
       if (e.spinT < 0.8) return;
@@ -794,5 +793,5 @@ const TFC_SIM = (() => {
     _internals: { makeEnt, botThink, nearestEnemy, throwGrenade, fireWeapon, engineerBuild, finishBuild, flagLogic, respawn, applyStream, updateSentry, updateZone, updateProj, moveEnt, zoneFx, pickDisguise, aliveEnemies, aliveAllies, burst },
   };
 })();
-if (typeof window !== 'undefined') window.TFC_SIM = TFC_SIM;
-if (typeof module !== 'undefined') module.exports = TFC_SIM;
+if (typeof window !== 'undefined') window.NCFR_SIM = NCFR_SIM;
+if (typeof module !== 'undefined') module.exports = NCFR_SIM;
